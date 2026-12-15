@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f4f1ea;
+  --surface: #121212;
+  --surface-elevated: #181818;
+  --gold: #d4af37;
+  --gold-muted: #9f8129;
+  --red-stamp: #dc2626;
+  --border-subtle: rgba(212, 175, 55, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-red-stamp: var(--red-stamp);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-oswald);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  background-color: #0a0a0a;
+  color: #f4f1ea;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f4f1ea;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-dossier {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Stamped dossier badge */
+.stamp-badge {
+  display: inline-block;
+  border: 2px solid #dc2626;
+  color: #ef4444;
+  font-family: var(--font-oswald), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  transform: rotate(-2deg);
+  background: rgba(10, 10, 10, 0.88);
+}
+
+.stamp-badge-gold {
+  display: inline-block;
+  border: 1.5px solid #d4af37;
+  color: #d4af37;
+  font-family: var(--font-jetbrains-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), rgba(212, 175, 55, 0.12) 70%, transparent);
+}
