@@ -60,31 +60,18 @@ export function Footer() {
             <h3 className="font-display text-sm tracking-[0.16em] uppercase text-[#D4AF37]">
               Follow the Channel
             </h3>
-            <div className="flex flex-wrap gap-3 text-xs font-mono-dossier uppercase">
-              <a
-                href={SITE.social.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#D4AF37]/30 px-3 py-1.5 text-[#F4F1EA] hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                YouTube
-              </a>
-              <a
-                href={SITE.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#D4AF37]/30 px-3 py-1.5 text-[#F4F1EA] hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                Instagram
-              </a>
-              <a
-                href={SITE.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#D4AF37]/30 px-3 py-1.5 text-[#F4F1EA] hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                Facebook
-              </a>
+            <div className="flex flex-wrap gap-2.5 text-xs font-mono-dossier uppercase">
+              {SITE.socialList.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded border border-[#D4AF37]/30 px-3 py-1.5 text-[#F4F1EA] hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                >
+                  {item.name}
+                </a>
+              ))}
             </div>
           </div>
         </div>
