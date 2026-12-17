@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Fauxnaire",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://fauxnaire.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://fauxnaire-website.vercel.app",
   tagline: "FAKE FORTUNES. FALLEN BILLIONAIRES. BILLION-DOLLAR LIES.",
   subline: "New documentary every week.",
   description:
@@ -19,7 +19,18 @@ export const SITE = {
     youtube: "https://www.youtube.com/@Fauxnaire",
     instagram: "https://www.instagram.com/fauxnaire",
     facebook: "https://www.facebook.com/fauxnaire/",
+    threads: "https://www.threads.com/@fauxnaire",
+    x: "https://x.com/Fauxnaire",
+    reddit: "https://www.reddit.com/r/Fauxnaire",
   },
+  socialList: [
+    { name: "YouTube", handle: "youtube.com/@Fauxnaire", url: "https://www.youtube.com/@Fauxnaire" },
+    { name: "Instagram", handle: "@fauxnaire", url: "https://www.instagram.com/fauxnaire" },
+    { name: "Facebook", handle: "facebook.com/fauxnaire", url: "https://www.facebook.com/fauxnaire/" },
+    { name: "Threads", handle: "@fauxnaire", url: "https://www.threads.com/@fauxnaire" },
+    { name: "X", handle: "@Fauxnaire", url: "https://x.com/Fauxnaire" },
+    { name: "Reddit", handle: "r/Fauxnaire", url: "https://www.reddit.com/r/Fauxnaire" },
+  ],
   disclaimer:
     "Fauxnaire is an independent business-crime documentary channel. All case files and news updates are compiled from public court filings, regulatory actions, and verified journalism for informational and documentary purposes. Individuals who have been charged or indicted are presumed innocent unless and until proven guilty in a court of law.",
 } as const;
