@@ -263,7 +263,7 @@ export default async function HomePage() {
                 Follow Fauxnaire Across Every Platform
               </h2>
               <p className="text-sm sm:text-base text-[#B6B0A4]">
-                Subscribe on YouTube for full-length business-crime documentaries, and follow daily case updates on Instagram and Facebook.
+                Subscribe on YouTube for full-length business-crime documentaries, and follow daily case updates across Instagram, Facebook, Threads, X, and Reddit.
               </p>
             </div>
 
@@ -276,22 +276,19 @@ export default async function HomePage() {
               >
                 Subscribe on YouTube
               </a>
-              <a
-                href={SITE.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#D4AF37]/40 px-4 py-3 font-mono-dossier text-xs uppercase text-[#F4F1EA] transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                Instagram @fauxnaire
-              </a>
-              <a
-                href={SITE.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#D4AF37]/40 px-4 py-3 font-mono-dossier text-xs uppercase text-[#F4F1EA] transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
-              >
-                Facebook @fauxnaire
-              </a>
+              {SITE.socialList
+                .filter((s) => s.name !== "YouTube")
+                .map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded border border-[#D4AF37]/40 px-4 py-3 font-mono-dossier text-xs uppercase text-[#F4F1EA] transition hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                  >
+                    {item.name}
+                  </a>
+                ))}
             </div>
           </div>
         </div>
