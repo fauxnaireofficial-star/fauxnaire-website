@@ -35,50 +35,35 @@ export default function ContactPage() {
           </p>
         </a>
 
-        <a
-          href={SITE.social.youtube}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-lg border border-[#D4AF37]/25 bg-[#121212] p-6 transition hover:border-[#D4AF37]"
-        >
-          <Play className="h-6 w-6 text-[#DC2626]" />
-          <h2 className="mt-4 font-display text-xl font-bold uppercase text-[#F4F1EA]">
-            YouTube Channel
-          </h2>
-          <p className="mt-1 font-mono-dossier text-sm text-[#A8A297]">
-            youtube.com/@Fauxnaire
-          </p>
-        </a>
-
-        <a
-          href={SITE.social.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-lg border border-[#D4AF37]/25 bg-[#121212] p-6 transition hover:border-[#D4AF37]"
-        >
-          <AtSign className="h-6 w-6 text-[#D4AF37]" />
-          <h2 className="mt-4 font-display text-xl font-bold uppercase text-[#F4F1EA]">
-            Instagram
-          </h2>
-          <p className="mt-1 font-mono-dossier text-sm text-[#A8A297]">
-            @fauxnaire
-          </p>
-        </a>
-
-        <a
-          href={SITE.social.facebook}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-lg border border-[#D4AF37]/25 bg-[#121212] p-6 transition hover:border-[#D4AF37]"
-        >
-          <Globe className="h-6 w-6 text-[#D4AF37]" />
-          <h2 className="mt-4 font-display text-xl font-bold uppercase text-[#F4F1EA]">
-            Facebook
-          </h2>
-          <p className="mt-1 font-mono-dossier text-sm text-[#A8A297]">
-            facebook.com/fauxnaire
-          </p>
-        </a>
+        {SITE.socialList.map((item) => {
+          const Icon =
+            item.name === "YouTube"
+              ? Play
+              : item.name === "Instagram" || item.name === "Threads" || item.name === "X"
+                ? AtSign
+                : Globe;
+          return (
+            <a
+              key={item.name}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-[#D4AF37]/25 bg-[#121212] p-6 transition hover:border-[#D4AF37]"
+            >
+              <Icon
+                className={`h-6 w-6 ${
+                  item.name === "YouTube" ? "text-[#DC2626]" : "text-[#D4AF37]"
+                }`}
+              />
+              <h2 className="mt-4 font-display text-xl font-bold uppercase text-[#F4F1EA]">
+                {item.name}
+              </h2>
+              <p className="mt-1 font-mono-dossier text-sm text-[#A8A297]">
+                {item.handle}
+              </p>
+            </a>
+          );
+        })}
       </div>
     </div>
   );
