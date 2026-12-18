@@ -60,6 +60,8 @@ export const SEEDED_CASES: CaseFile[] = [
       "He said \"FTX is fine. Assets are fine.\" Then a judge gave him 25 years. This case breaks down sentencing day — 28 March 2024 — exhibit by exhibit: the $65 billion credit line, the altered code, the false balance sheets, and the judge's Las Vegas line.",
     statusNote:
       "Status (18 December 2026): The Supreme Court has not yet acted on Bankman-Fried's petition; the United States asked the Court to deny review on 16 December 2026. No clemency has been granted.",
+    discussUrl:
+      "https://www.reddit.com/r/Fauxnaire/comments/1ynx8y2/case_04_sam_bankmanfried_yeah_just_pr_then_25/",
     chapters: [
       { time: "00:00", title: "The Hook" },
       { time: "00:18", title: "Sentencing Day" },
