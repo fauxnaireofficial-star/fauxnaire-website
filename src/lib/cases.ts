@@ -36,10 +36,66 @@ export interface CaseFile {
   chapters: CaseChapter[];
   sources: CaseSource[];
   poll: CasePoll;
+  statusNote?: string;
+  discussUrl?: string;
   isFromRss?: boolean;
 }
 
 export const SEEDED_CASES: CaseFile[] = [
+  {
+    slug: "sbf-8b-vanished-supreme-court",
+    caseNumber: "CASE NO. 04",
+    videoId: "ccM4_vf-m9Q",
+    title: "$8B Vanished. Now SBF Begs the Supreme Court",
+    shortTitle: "Sam Bankman-Fried",
+    hook: "He said \"FTX is fine. Assets are fine.\" Then a judge gave him 25 years.",
+    amount: "$8B Vanished",
+    statusStamp: "CONVICTED",
+    statusTone: "red",
+    seriesSlug: "crypto-graveyard",
+    seriesName: "Crypto Graveyard",
+    publishedAt: "2026-12-18T14:30:00Z",
+    thumbnail: "https://i.ytimg.com/vi/ccM4_vf-m9Q/hqdefault.jpg",
+    summary:
+      "He said \"FTX is fine. Assets are fine.\" Then a judge gave him 25 years. This case breaks down sentencing day — 28 March 2024 — exhibit by exhibit: the $65 billion credit line, the altered code, the false balance sheets, and the judge's Las Vegas line.",
+    statusNote:
+      "Status (18 December 2026): The Supreme Court has not yet acted on Bankman-Fried's petition; the United States asked the Court to deny review on 16 December 2026. No clemency has been granted.",
+    chapters: [
+      { time: "00:00", title: "The Hook" },
+      { time: "00:18", title: "Sentencing Day" },
+      { time: "00:57", title: "The Rise" },
+      { time: "01:50", title: "The First Crack" },
+      { time: "02:35", title: "The Evidence Count" },
+      { time: "06:37", title: "The Arrest and \"Where Is the Money, Sam?\"" },
+      { time: "07:30", title: "The Victims" },
+      { time: "08:05", title: "The Defence" },
+      { time: "08:55", title: "The Judge Answers" },
+      { time: "09:35", title: "The Sentence" },
+      { time: "10:20", title: "After Sentencing" },
+      { time: "10:45", title: "Final Verdict + Next Case Vote" },
+    ],
+    sources: [
+      {
+        label: "Supreme Court of the United States — Docket 26-349 (Bankman-Fried v. United States)",
+        url: "https://www.supremecourt.gov/docket/docketfiles/html/public/26-349.html",
+      },
+      {
+        label: "DOJ SDNY — United States v. Samuel Bankman-Fried",
+        url: "https://www.justice.gov/usao-sdny",
+      },
+      {
+        label: "DOJ Office of the Pardon Attorney — Clemency Case Status P338490",
+        url: "https://www.justice.gov/pardon/search-clemency-case-status?field_casefile_number=p338490",
+      },
+    ],
+    poll: {
+      question: "WAS 25 YEARS FAIR OR TOO MUCH?",
+      optionA: "Fair",
+      optionB: "Too Much",
+      initialA: 50,
+      initialB: 50,
+    },
+  },
   {
     slug: "uncle-nearest-whiskey-scandal",
     caseNumber: "CASE NO. 03",
@@ -329,7 +385,7 @@ export async function getCases(): Promise<CaseFile[]> {
 
   try {
     const res = await fetch(SITE.youtube.rssUrl, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 900 },
     });
 
     if (res.ok) {
@@ -389,6 +445,22 @@ export async function getCases(): Promise<CaseFile[]> {
   } catch {
     // Graceful fallback to seeded cases if YouTube RSS is unreachable
   }
+
+  // Auto-assign case numbers to RSS discoveries that don't carry one,
+  // continuing the sequence after the highest seeded case number.
+  let nextCaseNumber =
+    Math.max(
+      0,
+      ...SEEDED_CASES.map((c) => parseInt(c.caseNumber.replace(/\D/g, ""), 10) || 0)
+    ) + 1;
+  [...rssCases]
+    .sort((a, b) => new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime())
+    .forEach((c) => {
+      if (c.caseNumber === "NEW CASE") {
+        c.caseNumber = `CASE NO. ${String(nextCaseNumber).padStart(2, "0")}`;
+        nextCaseNumber += 1;
+      }
+    });
 
   // Merge RSS discoveries (if any new ones exist) with seeded cases, newest first
   const combined = [...rssCases, ...SEEDED_CASES];

@@ -7,7 +7,7 @@ import { CaseCard } from "@/components/CaseCard";
 import { CaseThumbnail } from "@/components/CaseThumbnail";
 import { BigQuestionPoll } from "@/components/BigQuestionPoll";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export default async function HomePage() {
   const [cases, news] = await Promise.all([getCases(), Promise.resolve(getAllNews())]);

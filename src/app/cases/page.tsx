@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getCases } from "@/lib/cases";
 import { CaseCard } from "@/components/CaseCard";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: "Cases — Documentary Archive",

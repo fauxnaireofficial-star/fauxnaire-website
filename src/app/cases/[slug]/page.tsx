@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { BigQuestionPoll } from "@/components/BigQuestionPoll";
 import { CaseCard } from "@/components/CaseCard";
 
-export const revalidate = 3600;
+export const revalidate = 900;
 
 export async function generateStaticParams() {
   return SEEDED_CASES.map((c) => ({ slug: c.slug }));
@@ -137,6 +137,28 @@ export default async function CaseDetailPage({
               {item.summary}
             </p>
           </div>
+
+          {item.statusNote && (
+            <div className="rounded-lg border border-[#D4AF37]/35 bg-[#121212] p-6">
+              <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[#D4AF37]">
+                Latest Case Status
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#D6D1C7]">
+                {item.statusNote}
+              </p>
+              {item.discussUrl && (
+                <a
+                  href={item.discussUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded border border-[#D4AF37]/50 px-4 py-2 font-mono-dossier text-xs uppercase text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition"
+                >
+                  Discuss this case
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          )}
 
           {item.chapters.length > 0 && (
             <div className="rounded-lg border border-[#D4AF37]/20 bg-[#121212] p-6">
