@@ -53,6 +53,11 @@ export function Footer() {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link href="/links" className="hover:text-[#D4AF37]">
+                  All Links
+                </Link>
+              </li>
             </ul>
           </div>
 
