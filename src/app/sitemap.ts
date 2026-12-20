@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     Promise.resolve(getAllNews()),
   ]);
 
-  const staticRoutes = ["", "/cases", "/news", "/series", "/about", "/contact"].map(
+  const staticRoutes = ["", "/cases", "/news", "/series", "/about", "/contact", "/links"].map(
     (route) => ({
       url: `${SITE.url}${route}`,
       lastModified: new Date(),
