@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Play,
-  Youtube,
-  Instagram,
-  Facebook,
+  Camera,
+  ThumbsUp,
   AtSign,
-  Twitter,
-  MessageSquare,
+  Hash,
+  MessagesSquare,
   Mail,
   ArrowUpRight,
   FolderOpen,
@@ -25,12 +24,12 @@ export const metadata: Metadata = {
 };
 
 const SOCIAL_ICONS: Record<string, typeof Play> = {
-  YouTube: Youtube,
-  Instagram: Instagram,
-  Facebook: Facebook,
+  YouTube: Play,
+  Instagram: Camera,
+  Facebook: ThumbsUp,
   Threads: AtSign,
-  X: Twitter,
-  Reddit: MessageSquare,
+  X: Hash,
+  Reddit: MessagesSquare,
 };
 
 const SOCIAL_NOTES: Record<string, string> = {
@@ -107,7 +106,7 @@ export default async function LinksPage() {
         rel="noopener noreferrer"
         className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-5 py-3.5 font-display text-sm font-semibold tracking-[0.16em] uppercase text-white transition hover:bg-[#B91C1C]"
       >
-        <Youtube className="h-5 w-5" />
+        <Play className="h-5 w-5 fill-current" />
         Subscribe on YouTube
       </a>
 
