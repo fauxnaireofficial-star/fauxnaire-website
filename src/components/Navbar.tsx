@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "/news", label: "News" },
   { href: "/series", label: "Series" },
   { href: "/about", label: "About" },
+  { href: "/links", label: "Links" },
 ];
 
 export function Navbar() {
