@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Play, ArrowRight, Film, Newspaper, ShieldAlert } from "lucide-react";
+import { Play, ArrowRight, Film, Newspaper, ShieldAlert, Zap } from "lucide-react";
 import { getCases } from "@/lib/cases";
 import { getAllNews } from "@/lib/news";
 import { SERIES_LIST, SITE } from "@/lib/site";
@@ -13,6 +13,8 @@ export default async function HomePage() {
   const [cases, news] = await Promise.all([getCases(), Promise.resolve(getAllNews())]);
   const heroCase = cases[0];
   const latestNews = news.slice(0, 3);
+  const shortsCase = cases.find((c) => c.shorts && c.shorts.length > 0);
+  const latestShorts = shortsCase?.shorts ?? [];
 
   return (
     <div className="pb-16">
@@ -130,6 +132,66 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+
+      {/* 2b. LATEST SHORTS */}
+      {latestShorts.length > 0 && shortsCase && (
+        <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono-dossier text-xs tracking-[0.2em] uppercase text-[#D4AF37]">
+                60-Second Case Files
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-[#F4F1EA] mt-1">
+                Latest Shorts
+              </h2>
+            </div>
+            <Link
+              href={`/cases/${shortsCase.slug}`}
+              className="inline-flex items-center gap-1.5 font-mono-dossier text-xs tracking-[0.14em] uppercase text-[#D4AF37] hover:underline"
+            >
+              {shortsCase.caseNumber} Full Case <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-3">
+            {latestShorts.map((short) => (
+              <a
+                key={short.videoId}
+                href={`https://www.youtube.com/shorts/${short.videoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group overflow-hidden rounded-lg border border-[#D4AF37]/25 bg-[#121212] transition hover:border-[#D4AF37]"
+              >
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${short.videoId}/hqdefault.jpg`}
+                    alt={short.title}
+                    className="aspect-[9/16] w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition group-hover:bg-black/15">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DC2626]/95 text-white shadow-lg transition group-hover:scale-110">
+                      <Play className="h-5 w-5 fill-current ml-0.5" />
+                    </span>
+                  </span>
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded bg-black/80 px-2 py-1 font-mono-dossier text-[10px] uppercase text-[#D4AF37]">
+                    <Zap className="h-3 w-3" /> Short
+                  </span>
+                </div>
+                <div className="p-4">
+                  <p className="font-mono-dossier text-[10px] uppercase text-[#D4AF37]">
+                    {shortsCase.caseNumber} · {shortsCase.shortTitle}
+                  </p>
+                  <h3 className="mt-1 font-display text-base font-bold leading-snug text-[#F4F1EA] group-hover:text-[#D4AF37] transition-colors">
+                    {short.title}
+                  </h3>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="gold-rule my-14" />
