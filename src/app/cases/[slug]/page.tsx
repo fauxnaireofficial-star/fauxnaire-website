@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, Clock, ArrowLeft } from "lucide-react";
+import { ExternalLink, Clock, ArrowLeft, Play, Zap } from "lucide-react";
 import { getCaseBySlug, getCases, SEEDED_CASES } from "@/lib/cases";
 import { getAllNews } from "@/lib/news";
 import { SITE } from "@/lib/site";
@@ -204,6 +204,46 @@ export default async function CaseDetailPage({
               ))}
             </ul>
           </div>
+
+
+          {item.shorts && item.shorts.length > 0 && (
+            <div className="rounded-lg border border-[#D4AF37]/25 bg-[#121212] p-6">
+              <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[#D4AF37] mb-4">
+                Case Shorts
+              </h2>
+              <div className="space-y-3">
+                {item.shorts.map((short) => (
+                  <a
+                    key={short.videoId}
+                    href={`https://www.youtube.com/shorts/${short.videoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded border border-white/10 bg-[#0A0A0A] p-3 transition hover:border-[#D4AF37]/50"
+                  >
+                    <span className="relative shrink-0 overflow-hidden rounded">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://i.ytimg.com/vi/${short.videoId}/hqdefault.jpg`}
+                        alt={short.title}
+                        className="h-20 w-12 object-cover"
+                      />
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/35">
+                        <Play className="h-4 w-4 fill-current text-white" />
+                      </span>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="inline-flex items-center gap-1 font-mono-dossier text-[10px] uppercase text-[#D4AF37]">
+                        <Zap className="h-3 w-3" /> YouTube Short
+                      </span>
+                      <span className="mt-0.5 block text-sm font-medium leading-snug text-[#E5E0D5] group-hover:text-[#D4AF37] transition-colors">
+                        {short.title}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {relatedNews.length > 0 && (
             <div className="rounded-lg border border-[#D4AF37]/20 bg-[#121212] p-6">
