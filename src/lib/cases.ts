@@ -10,6 +10,11 @@ export interface CaseSource {
   url: string;
 }
 
+export interface CaseShort {
+  title: string;
+  videoId: string;
+}
+
 export interface CasePoll {
   question: string;
   optionA: string;
@@ -38,10 +43,85 @@ export interface CaseFile {
   poll: CasePoll;
   statusNote?: string;
   discussUrl?: string;
+  shorts?: CaseShort[];
   isFromRss?: boolean;
 }
 
 export const SEEDED_CASES: CaseFile[] = [
+  {
+    slug: "travis-kelce-swiftarc-backward-hat",
+    caseNumber: "CASE NO. 05",
+    videoId: "VTlLmmU09G8",
+    title: "Why the SEC Disputes Backward Hat's $246M Asset Claim",
+    shortTitle: "Travis Kelce / Backward Hat",
+    hook: "Travis Kelce was named in court as a victim of the Swiftarc Ponzi scheme. Then a separate alleged $560 million case exploded.",
+    amount: "$246M → $1.00",
+    statusStamp: "CONVICTED / ALLEGED",
+    statusTone: "red",
+    seriesSlug: "fake-fortunes",
+    seriesName: "Fake Fortunes",
+    publishedAt: "2026-12-21T14:30:00Z",
+    thumbnail: "https://i.ytimg.com/vi/VTlLmmU09G8/hqdefault.jpg",
+    summary:
+      "Travis Kelce was named in court as a victim of the Swiftarc Ponzi scheme. Then a separate alleged $560 million case exploded. Two completely separate cases, one shared lesson: smooth returns and famous names are not proof of anything. Case one is proven: Siddharth Jawahar pleaded guilty in January 2026 and was sentenced in September 2026 to 11 years. Kelce's loss amount is undisclosed. Case two is alleged only: Williams and Johnson have been charged, not convicted, and are presumed innocent. Droplight is a relief defendant only; the SEC does not accuse Droplight of fraud. There is no link between Kelce and case two.",
+    statusNote:
+      "Status (21 December 2026): Case one is proven — Siddharth Jawahar pleaded guilty in January 2026 and was sentenced in September 2026 to 11 years; Travis Kelce was named in court as a Swiftarc victim and his loss amount is undisclosed. Case two is alleged only — the SEC alleges Backward Hat raised about $560 million; Williams and Johnson have been charged, not convicted, and are presumed innocent. Droplight is a relief defendant only; the SEC does not accuse Droplight of fraud. There is no link between Kelce and case two.",
+    discussUrl: "https://www.reddit.com/r/Fauxnaire/comments/1yq8n90/case_05_travis_kelce_was_a_ponzi_victim_proven_a/",
+    chapters: [
+      { time: "00:00", title: "Two Cases, One Big Question" },
+      { time: "01:30", title: "What Is a Ponzi Scheme, Really?" },
+      { time: "03:04", title: "Case One: Travis Kelce and Swiftarc" },
+      { time: "05:30", title: "Next-Topic Vote" },
+      { time: "06:09", title: "Case Two: The Alleged Backward Hat Scheme" },
+      { time: "10:36", title: "The Red Flags Checklist" },
+      { time: "12:20", title: "Two Cases, One Lesson" },
+    ],
+    sources: [
+      {
+        label: "DOJ E.D. Mo. — Siddharth Jawahar sentenced to 11 years, $31.35M restitution",
+        url: "https://www.justice.gov/usao-edmo/pr/illegal-immigrant-sentenced-11-years-prison-multimillion-dollar-ponzi-scheme",
+      },
+      {
+        label: "DOJ E.D. Mo. — Jawahar indictment, 21 Dec 2023",
+        url: "https://www.justice.gov/usao-edmo/pr/ponzi-scheme-cost-investors-missouri-elsewhere-millions-indictment-says",
+      },
+      {
+        label: "Texas State Securities Board — Swiftarc revocation / cease-and-desist, 7 June 2022",
+        url: "https://www.ssb.texas.gov/news-publications/investment-overvalued-and-smoke-securities-commissioner-revokes-investment",
+      },
+      {
+        label: "SEC press release 2026-116 — Backward Hat, approx. $560M alleged, emergency relief",
+        url: "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering",
+      },
+      {
+        label: "SEC Litigation Release LR-26694 (23 Nov 2026) — S.D. Ind. No. 26-cv-2482",
+        url: "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26694",
+      },
+      {
+        label: "SEC complaint (S.D. Ind.)",
+        url: "https://www.sec.gov/files/litigation/complaints/2026/comp-pr2026-116.pdf",
+      },
+      {
+        label: "CFTC press release 9328-26 — more than $550M alleged, asset freeze, temporary receiver Kevin B. Duff",
+        url: "https://www.cftc.gov/PressRoom/PressReleases/9328-26",
+      },
+      {
+        label: "CFTC complaint, S.D. Ind. No. 1:26-cv-02477",
+        url: "https://www.cftc.gov/media/14966/ENF_BackwardHatCapitalFundComplaint111726/download",
+      },
+      {
+        label: "DOJ S.D.N.Y. — Williams and Johnson charged, $600M alleged, complaint unsealed 18 Nov 2026",
+        url: "https://www.justice.gov/usao-sdny/pr/two-individuals-charged-600-million-ponzi-scheme",
+      },
+    ],
+    poll: {
+      question: "NEXT CASE: CAASTLE'S ALLEGED $1.4B FAKE-AUDIT STORY OR THE WILDEST INSIDER-TRADING CASES?",
+      optionA: "CaaStle — alleged $1.4B fake-audit story",
+      optionB: "Insider trading — wildest cases",
+      initialA: 50,
+      initialB: 50,
+    },
+  },
   {
     slug: "sbf-8b-vanished-supreme-court",
     caseNumber: "CASE NO. 04",
@@ -89,6 +169,11 @@ export const SEEDED_CASES: CaseFile[] = [
         label: "DOJ Office of the Pardon Attorney — Clemency Case Status P338490",
         url: "https://www.justice.gov/pardon/search-clemency-case-status?field_casefile_number=p338490",
       },
+    ],
+    shorts: [
+      { title: "The Tweet They Deleted — \"FTX Is Fine\"", videoId: "dzJJoBc-Utc" },
+      { title: "The $8 Billion Hole That Became $11 Billion", videoId: "WczplkwQM00" },
+      { title: "\"Where Is the Money, Sam?\" — Then the Victims Spoke", videoId: "vJjbu0Dl_1I" },
     ],
     poll: {
       question: "WAS 25 YEARS FAIR OR TOO MUCH?",
