@@ -49,6 +49,48 @@ export interface CaseFile {
 
 export const SEEDED_CASES: CaseFile[] = [
   {
+    slug: "wework-47-billion-empty-desk",
+    caseNumber: "CASE NO. 06",
+    videoId: "_7SXkR3Rudg",
+    title: "WeWork's $47 Billion Bet on an Empty Desk",
+    shortTitle: "WeWork / Adam Neumann",
+    hook: "SoftBank valued WeWork at $47 billion. The rent bill alone was about $47.2 billion. Then it filed for bankruptcy — and the founder tried to buy it back.",
+    amount: "$47B → Bankruptcy",
+    statusStamp: "BANKRUPT / NO CHARGES",
+    statusTone: "gold",
+    seriesSlug: "fallen-giants",
+    seriesName: "Fallen Giants",
+    publishedAt: "2026-12-25T14:30:00Z",
+    thumbnail: "https://i.ytimg.com/vi/_7SXkR3Rudg/hqdefault.jpg",
+    summary:
+      "In January 2019, SoftBank valued WeWork at $47 billion. In November 2023, WeWork filed for bankruptcy. Members committed for just over 15 months, while WeWork's leases averaged about 15 years, with about $47.2 billion in future lease commitments as of 30 June 2019. The IPO filing exposed a $1.93 billion loss, the $5.9 million 'We' trademark deal, and 47 days from filing to withdrawal. The headline $1.7 billion exit package was a proposed package that included a $500 million loan, renegotiated down to a $578.4 million share sale. Old shareholders were wiped out in bankruptcy.",
+    statusNote:
+      "Status (25 December 2026): The SEC closed its WeWork investigation without recommending enforcement against the company, and we could find no criminal charge against Adam Neumann in the WeWork matter. WeWork emerged from bankruptcy in June 2024; old shareholders' shares were canceled.",
+    discussUrl: "https://www.reddit.com/r/Fauxnaire/comments/1qv8g6t/case_file_06_wework_the_47_billion_bet_on_an_empty/",
+    chapters: [
+      { time: "00:00", title: "The other $47 billion" },
+      { time: "01:14", title: "The empty desk" },
+      { time: "02:45", title: "What SoftBank paid for" },
+      { time: "04:55", title: "The price of \"We\"" },
+      { time: "07:01", title: "Who got paid?" },
+      { time: "09:06", title: "What survived" },
+      { time: "11:01", title: "The freedom was the product" },
+    ],
+    sources: [
+      {
+        label: "The We Company Form S-1, filed 14 August 2019 (U.S. SEC EDGAR)",
+        url: "https://www.sec.gov/Archives/edgar/data/1533523/000119312519220499/d781982ds1.htm",
+      },
+    ],
+    poll: {
+      question: "SHOULD ADAM NEUMANN HAVE FACED CRIMINAL CHARGES, OR WAS THIS JUST A BUSINESS FAILURE?",
+      optionA: "Criminal charges",
+      optionB: "Just a business failure",
+      initialA: 50,
+      initialB: 50,
+    },
+  },
+  {
     slug: "travis-kelce-swiftarc-backward-hat",
     caseNumber: "CASE NO. 05",
     videoId: "VTlLmmU09G8",
