@@ -7,7 +7,7 @@ export function FauxnaireLogo({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-2.5 group ${className}`}
       aria-label="Fauxnaire Home"
     >
-      {/* Gold cracked-F dossier emblem */}
+      {/* New identity: FAUX / NAIRE stacked, navy + gold X */}
       <svg
         width="34"
         height="34"
@@ -16,50 +16,39 @@ export function FauxnaireLogo({ className = "" }: { className?: string }) {
         xmlns="http://www.w3.org/2000/svg"
         className="shrink-0 transition-transform duration-200 group-hover:scale-105"
       >
-        <rect
-          x="1"
-          y="1"
-          width="34"
-          height="34"
-          rx="4"
-          fill="#111111"
-          stroke="#D4AF37"
-          strokeWidth="1.5"
-        />
-        {/* Upper F */}
-        <path
-          d="M10 8H26V12.5H15V16.5H23.5V20.5H15V28H10V8Z"
-          fill="url(#goldGrad)"
-        />
-        {/* Crack line */}
-        <path
-          d="M8.5 18.5L14 15.5L17.5 18L22.5 14L27.5 16.5"
-          stroke="#0A0A0A"
-          strokeWidth="1.8"
-          strokeLinecap="square"
-        />
-        <defs>
-          <linearGradient
-            id="goldGrad"
-            x1="10"
-            y1="8"
-            x2="26"
-            y2="28"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#F5D76E" />
-            <stop offset="0.55" stopColor="#D4AF37" />
-            <stop offset="1" stopColor="#9A781C" />
-          </linearGradient>
-        </defs>
+        <rect x="0" y="0" width="36" height="36" rx="4" fill="#0B1F3A" />
+        <text
+          x="18"
+          y="16"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="800"
+          fontSize="10.5"
+          letterSpacing="0.5"
+          fill="#FFFFFF"
+        >
+          FAU<tspan fill="#D4AF37">X</tspan>
+        </text>
+        <text
+          x="18"
+          y="28.5"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="800"
+          fontSize="8.6"
+          letterSpacing="0.4"
+          fill="#FFFFFF"
+        >
+          NAIRE
+        </text>
       </svg>
 
       <div className="flex flex-col leading-none">
         <span className="font-display text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#F4F1EA] uppercase">
-          FAUX<span className="text-[#D4AF37]">NAIRE</span>
+          FAU<span className="text-[#D4AF37]">X</span>NAIRE
         </span>
         <span className="font-mono-dossier text-[9px] tracking-[0.22em] text-[#D4AF37]/80 uppercase hidden sm:block">
-          Case Files &amp; Dispatches
+          New Documentary Every Week
         </span>
       </div>
     </Link>
