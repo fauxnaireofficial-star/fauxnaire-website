@@ -453,7 +453,7 @@ function parseYouTubeDescription(title: string, rawDesc: string, videoId: string
     });
   }
 
-  const caseMatch = combinedText.match(/\bcase\s*(?:no\.?|#)\s*(\d{1,3})\b/i);
+  const caseMatch = combinedText.match(/\bcase\s*(?:no\.?|#)\s*(\d{1,3})(?![-\d])/i);
   const caseNumber = caseMatch
     ? `CASE NO. ${caseMatch[1].padStart(2, "0")}`
     : "NEW CASE";
